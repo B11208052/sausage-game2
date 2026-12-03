@@ -246,7 +246,8 @@
 [data-layout="port"] .st-event.mini { left: 340px; top: 96px; }
 [data-layout="port"] .st-count { left: 215px; top: 390px; font-size: 5em; }
 [data-layout="port"] .st-count.wide { font-size: 3.2em; }
-[data-layout="port"] .st-tip { left: 8px; right: 8px; top: 304px; width: auto; }
+[data-layout="port"] .st-tip { left: 8px; right: 8px; top: auto; bottom: 8px; width: auto; pointer-events: none; }
+[data-layout="port"] .st-tip .tip-x { pointer-events: auto; }
 [data-layout="port"] .st-tip:not(.tut) { top: auto; bottom: 8px; flex-direction: row; text-align: left; }
 [data-layout="port"] .tip-face { width: 56px; height: 56px; }
 [data-layout="port"] .tip-text { font-size: .86em; }
