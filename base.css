@@ -1,0 +1,78 @@
+/* 色彩 token（依 UIUX.md）與基本設定 */
+:root {
+  --sausage-red: #C94B3A;
+  --coin-yellow: #F2C14E;
+  --market-green: #4F8A68;
+  --charcoal: #49352B;
+  --kraft: #FFF4DE;
+  --ocean: #5FA8D3;
+  --neon-pink: #E8508A;
+  --neon-cyan: #2FC4C8;
+  --wood: #8B5A3C;
+  --wood-d: #5E3A26;
+  --wood-l: #A87348;
+  --paper: #FFF9EC;
+  --ink: #3A2A22;
+  --font: "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", "Heiti TC", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #2b1d16;
+  color: var(--ink);
+  font-family: var(--font);
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  overscroll-behavior: none;
+}
+#viewport {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 30%, #4a3326, #1e140f);
+  touch-action: none;
+}
+#stage {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  overflow: hidden;
+  background: var(--kraft);
+  font-size: 16px;
+  line-height: 1.4;
+}
+#stage[data-layout="land"] { width: 1280px; height: 720px; }
+#stage[data-layout="port"] { width: 430px; height: 900px; }
+#stage.big-text { font-size: 18.5px; }
+
+button { font-family: inherit; cursor: pointer; color: inherit; }
+input, textarea, select { font-family: inherit; }
+textarea, input { -webkit-user-select: text; user-select: text; }
+:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--ocean); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.face-svg { display: block; width: 100%; height: 100%; }
+[hidden] { display: none !important; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { 0% { transform: scale(.7); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+@keyframes bump { 0% { transform: scale(1); } 40% { transform: scale(1.18); } 100% { transform: scale(1); } }
+@keyframes blink { from { opacity: 1; } to { opacity: .45; } }
+@keyframes glow { from { filter: brightness(1); } to { filter: brightness(1.12); } }
+@keyframes shake { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-6px); } 40% { transform: translateX(6px); } 60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+@keyframes press { 0% { transform: translateY(0) scale(1); } 40% { transform: translateY(3px) scale(.96); } 100% { transform: translateY(0) scale(1); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes floatUp { 0% { opacity: 0; transform: translate(-50%, 10px) scale(.8); } 15% { opacity: 1; transform: translate(-50%, 0) scale(1.1); } 100% { opacity: 0; transform: translate(-50%, -60px) scale(1); } }
+@keyframes steam { 0% { opacity: 0; transform: translate(-50%, 0) scale(.6); } 40% { opacity: .9; } 100% { opacity: 0; transform: translate(-50%, -34px) scale(1.3); } }
+
+/* 減少動畫 */
+.reduced .float, .reduced .shake, .reduced .cspot, .reduced .tut-hl, .reduced .gslot::before, .reduced .gslot::after,
+.reduced .mcell.cur, .reduced .cnode.cur circle, .reduced .stn.ready, .reduced .ts-char, .reduced .ts-smoke b,
+.reduced .parade span, .reduced .sz.perfect, .reduced .lanterns i { animation: none !important; }
+.reduced .screen, .reduced .modal-back { animation: none !important; }
